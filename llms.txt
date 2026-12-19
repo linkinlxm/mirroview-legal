@@ -1,0 +1,42 @@
+# mirroview
+
+> Independent iPhone and iPad app that lets two people share a live screen locally over a reachable shared Wi-Fi network (WebRTC) or an authenticated nearby video route, with explicit consent on both devices.
+
+## Key Facts
+
+- **Supported devices:** Two iPhones or iPads running iOS or iPadOS 17 or newer.
+- **Connection modes:** Authenticated local discovery and signaling. A reachable shared Wi-Fi network uses WebRTC video; an authenticated nearby video route is also available when device, system support, and wireless conditions permit. Internet access is not required for the local video session.
+- **Pairing & consent:** One person shares an invitation; the other scans the QR code or pastes the invitation on the home screen; both confirm the session, and the sender approves entire-screen capture through the iOS or iPadOS system prompt. Either device can end the session at any time.
+- **Privacy & limits:** No user accounts, no operator video server, no audio transmission, and no in-app saving of session photos or videos. Screen sharing can reveal notifications or private information, a viewer may still take screenshots or record externally, and some protected content may appear blank.
+- **Diagnostics:** Rotating bounded local diagnostic logs stay on-device (excluding QR codes, keys, IP addresses, Wi-Fi names, full SDP/ICE, and media) and are never uploaded automatically. Tap the version number six times on the home screen to export a ZIP via the system share sheet.
+- **Supported languages (10):** English (`en`), Simplified Chinese (`zh-Hans`), Traditional Chinese (`zh-Hant`), Japanese (`ja`), Korean (`ko`), German (`de`), French (`fr`), Spanish (`es`), Italian (`it`), and Portuguese (Brazil) (`pt-BR`).
+- **Contact:** mirroview@liljackson.org
+
+## Markdown Documentation
+
+- [Product Overview (Markdown)](https://mirroview.liljackson.org/index.md): Overview of local screen sharing, pairing workflow, and limitations.
+- [Privacy Policy (Markdown)](https://mirroview.liljackson.org/privacy.md): Privacy policy covering local video sharing, iOS/iPadOS permissions, diagnostics, and website posture.
+- [Support Guide (Markdown)](https://mirroview.liljackson.org/support.md): Setup steps, diagnostic ZIP export, and troubleshooting checklists.
+- [Terms of Use (Markdown)](https://mirroview.liljackson.org/terms.md): Terms of use, connection and content limitations, acceptable use, and disclaimers.
+- [Complete Site Compendium](https://mirroview.liljackson.org/llms-full.txt): Single-file Markdown compendium of all product, privacy, support, and terms documentation.
+
+## Localized HTML Sites (10 Languages)
+
+- [English](https://mirroview.liljackson.org/)
+- [简体中文 (zh-Hans)](https://mirroview.liljackson.org/zh-Hans/)
+- [繁體中文 (zh-Hant)](https://mirroview.liljackson.org/zh-Hant/)
+- [日本語 (ja)](https://mirroview.liljackson.org/ja/)
+- [한국어 (ko)](https://mirroview.liljackson.org/ko/)
+- [Deutsch (de)](https://mirroview.liljackson.org/de/)
+- [Français (fr)](https://mirroview.liljackson.org/fr/)
+- [Español (es)](https://mirroview.liljackson.org/es/)
+- [Italiano (it)](https://mirroview.liljackson.org/it/)
+- [Português (Brasil) (pt-BR)](https://mirroview.liljackson.org/pt-BR/)
+
+## Agent Discovery
+
+- [API Catalog (RFC 9727)](https://mirroview.liljackson.org/.well-known/api-catalog): Linkset index for mirroview documentation and discovery manifests.
+- [AI Catalog / ARD Manifest](https://mirroview.liljackson.org/.well-known/ai-catalog.json): ARD 0.9 capability manifest (also mirrored at `/.well-known/ard.json`).
+- [Agent Skills Index](https://mirroview.liljackson.org/.well-known/agent-skills/index.json): Agent Skills discovery manifest with SHA-256 verified skill digest.
+- [Agent Card (A2A 1.0)](https://mirroview.liljackson.org/.well-known/agent-card.json): A2A 1.0 metadata for mirroview's read-only public documentation surface.
+- [Sitemap](https://mirroview.liljackson.org/sitemap.xml): XML sitemap covering all 40 localized HTML pages and Markdown mirrors.

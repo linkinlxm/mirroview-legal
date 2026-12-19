@@ -1,0 +1,166 @@
+# mirroview — Complete Public Documentation Compendium
+
+> Canonical site: https://mirroview.liljackson.org/ | Contact: mirroview@liljackson.org | Languages: en, zh-Hans, zh-Hant, ja, ko, de, fr, es, it, pt-BR
+
+---
+
+# mirroview | Share a view, together
+
+> Share your iPhone or iPad screen with someone nearby. Both devices need iOS or iPadOS 17 or newer. Both people confirm the session, and the sender approves screen capture through the system interface.
+
+- Canonical HTML: https://mirroview.liljackson.org/
+- Markdown mirror: https://mirroview.liljackson.org/index.md
+- Contact: mirroview@liljackson.org
+
+## Made for a local connection
+
+### Pair in person
+
+One person shares an invitation. The other scans the QR code or pastes the invitation, and both confirm the session.
+
+### Show your screen
+
+The home screen starts an entire-screen share. After iOS or iPadOS authorization, the sender can open another app, including Camera, to show its screen.
+
+### Stay in control
+
+End the session from either device. For your first connection, use the same reachable local Wi-Fi network. Nearby connection availability depends on the devices, system support, and wireless conditions.
+
+## Know before you share
+
+Screen sharing can reveal notifications and other private information. The app does not transmit audio. A viewer may still take a screenshot, record their screen, or photograph what they see. Some protected content may appear blank.
+
+## Documentation & Localized Pages
+
+- Privacy Policy: https://mirroview.liljackson.org/privacy.html (Markdown: https://mirroview.liljackson.org/privacy.md)
+- Terms of Use: https://mirroview.liljackson.org/terms.html (Markdown: https://mirroview.liljackson.org/terms.md)
+- Support: https://mirroview.liljackson.org/support.html (Markdown: https://mirroview.liljackson.org/support.md)
+- Available Languages (10): English (https://mirroview.liljackson.org/), 简体中文 (https://mirroview.liljackson.org/zh-Hans/), 繁體中文 (https://mirroview.liljackson.org/zh-Hant/), 日本語 (https://mirroview.liljackson.org/ja/), 한국어 (https://mirroview.liljackson.org/ko/), Deutsch (https://mirroview.liljackson.org/de/), Français (https://mirroview.liljackson.org/fr/), Español (https://mirroview.liljackson.org/es/), Italiano (https://mirroview.liljackson.org/it/), Português (Brasil) (https://mirroview.liljackson.org/pt-BR/)
+
+---
+
+# Support | mirroview
+
+> Get help with pairing, permissions, and a missing video picture.
+
+- Canonical HTML: https://mirroview.liljackson.org/support.html
+- Markdown mirror: https://mirroview.liljackson.org/support.md
+- Contact: mirroview@liljackson.org
+
+*Last updated October 18, 2026.*
+
+> Email mirroview@liljackson.org for support or privacy questions.
+
+## Start a session
+
+1. Use two iPhones or iPads running iOS or iPadOS 17 or newer. For your first session, connect both devices to the same reachable local Wi-Fi network. The app also includes nearby sharing, whose availability depends on the devices, system support, and wireless conditions. Keep Wi-Fi enabled on both devices. Internet access is not required for the video session.
+2. On the sending device, choose to share. The main share button starts an entire-screen session.
+3. On the viewing device, choose to watch and scan the invitation QR code. If scanning is unavailable, use the paste-invitation option on the home screen to paste an invitation copied from the sending device.
+4. Check the invitation and confirm on both devices. The sender must also approve the iOS or iPadOS screen capture prompt.
+
+After screen sharing starts, the sender can open Camera or another app. The viewer sees the screen, subject to iOS or iPadOS capture restrictions.
+
+## Export diagnostics
+
+On the home screen, tap the version number six times, choose Export logs ZIP, and use the system share sheet. Export from both devices after a failure. Include the approximate time and whether each device was connected to a router. Do not post diagnostic files publicly.
+
+## If the devices cannot connect
+
+- Try connecting both devices to the same reachable local Wi-Fi and confirming that the network allows devices to communicate with each other. Guest or isolated networks may block this.
+- Allow Local Network access for mirroview in iOS or iPadOS Settings.
+- Start a fresh session and scan or paste the new invitation. Old invitations expire.
+- Keep both apps open during pairing and try again if the network changes.
+
+## If the viewer sees no picture
+
+- Confirm the session on both devices and approve the iOS or iPadOS screen share prompt on the sending device.
+- Check that the sender has not paused or stopped sharing.
+- Try showing an ordinary app screen. Some protected content cannot be captured.
+- End the session and start a new one if the connection drops.
+
+Audio is not part of the current app. A viewer may still capture a copy of visible video through their device.
+
+## Write to us
+
+Include the app version, both iPhone or iPad models, iOS or iPadOS versions, what you were trying to share, and the steps that led to the problem. Tell us whether pairing failed or video was blank after both people confirmed. Do not email invitation QR codes, passwords, private screen images, or diagnostic archives unless you intend to share them.
+
+---
+
+# Privacy policy | mirroview
+
+> This policy describes the current mirroview iPhone and iPad release and this website.
+
+- Canonical HTML: https://mirroview.liljackson.org/privacy.html
+- Markdown mirror: https://mirroview.liljackson.org/privacy.md
+- Contact: mirroview@liljackson.org
+
+*Effective October 2, 2026. Last updated October 18, 2026.*
+
+## Who to contact
+
+mirroview is an independent iPhone and iPad app. For privacy questions, email mirroview@liljackson.org.
+
+## What the app does
+
+The app supports local screen sharing between two iPhones or iPads running iOS or iPadOS 17 or newer. It uses authenticated local discovery and signaling. A reachable shared Wi-Fi network uses WebRTC video. An authenticated nearby video route is also available when device and system conditions permit. Connection quality, system support, and wireless conditions determine availability. Both people must confirm each session. The sender must also authorize screen capture through the iOS or iPadOS system interface. The app does not transmit audio.
+
+Live video is sent to the connected viewer. We do not run an account service or an operator video server for the current release, and the app does not upload session video to us. A viewer can still save or externally photograph what appears on their device.
+
+## Permissions and local data
+
+- Local Network: Finds and connects to the other device on your local network.
+- Camera: Scans an invitation QR code when you choose to scan. Watching a screen does not require camera access.
+- Screen capture: iOS or iPadOS asks the sender to authorize an entire-screen share. The app cannot silently grant this permission. The sender can then open other apps, including Camera, to show their screens.
+- Device orientation: The app uses captured-frame orientation metadata to display shared content.
+
+Short-lived invitations and connection data are used for a session. Depending on the iOS or iPadOS version (17 or later), the app may temporarily place an invitation and status files in a shared app container so its screen broadcast extension can start. The extension consumes the invitation file. The app does not use these files as a video archive.
+
+## Storage and diagnostics
+
+The app does not create an account or save session photos and videos. It keeps bounded diagnostic events on the device, including app and iOS or iPadOS versions, device model, connection stages, numeric errors, and media counters. The records exclude invitation QR codes, keys, IP addresses, Wi-Fi names, full SDP/ICE, and media. A random identifier is used for each process launch; it is not a persistent device identifier. Logs rotate locally. You may export a ZIP through the system share sheet, and only the latest three exports are retained in the app cache. The app does not automatically upload diagnostics. Send an export to support only if you want us to review it. Deleting the app removes its local diagnostic files; files you exported elsewhere remain under your control.
+
+## Website and email
+
+We do not add analytics, advertising, tracking pixels, or contact forms to these pages. Hosting and network providers may add security checks and process ordinary access data needed to serve and protect the pages. If you email us, you choose what to include. We and our email provider process your address and message to answer you and keep support correspondence. To ask about or request deletion of an email you sent, contact the same address.
+
+## Changes
+
+We may update this policy when the app or site changes. The date above identifies the latest version.
+
+---
+
+# Terms of use | mirroview
+
+> These terms cover use of the mirroview app and this website.
+
+- Canonical HTML: https://mirroview.liljackson.org/terms.html
+- Markdown mirror: https://mirroview.liljackson.org/terms.md
+- Contact: mirroview@liljackson.org
+
+*Effective October 2, 2026. Last updated October 18, 2026.*
+
+## Sharing and responsibility
+
+Use mirroview only when you have the right to share the content and both people agree to the session. The sender starts screen sharing and authorizes screen capture through the iOS or iPadOS system interface. Either person can end a session.
+
+Before sharing your screen, check for notifications, messages, personal information, and anything else you do not want the viewer to see. The viewer may take screenshots, record their screen, or photograph the display. Do not assume content becomes private again after it has been shown.
+
+## Connection and content limits
+
+Both iPhones or iPads must run iOS or iPadOS 17 or newer. For your first connection, use the same reachable local Wi-Fi network and keep Wi-Fi enabled on both devices. The app also includes an authenticated nearby screen-sharing route, but it does not guarantee video connectivity in every router-free or mixed-network setup. Internet access is not required for a local video session. Discovery or pairing alone does not guarantee a video connection. Performance and availability vary with device, system version, wireless conditions, and system permissions. Some protected content may be hidden or blocked by iOS, iPadOS, or the source app. mirroview does not transmit audio.
+
+## Availability and updates
+
+Updates may be required. If you use a prerelease or beta version of mirroview, its features may change, pause, or stop working. Do not rely on the app for safety-critical monitoring, emergency communication, or preserving evidence.
+
+## Acceptable use
+
+Do not use the app to share content without required consent, violate another person's privacy or rights, or break applicable law. You are responsible for what you choose to show and for any content you save as a viewer.
+
+## Disclaimers and rights
+
+We provide the app and site as available. We do not promise uninterrupted service, a particular frame rate, or compatibility with every device, network, or protected app. To the extent permitted by applicable law, we are not responsible for losses caused by network failure, interrupted capture, or a viewer's actions. These terms do not exclude or limit rights or remedies that applicable law does not allow us to exclude or limit.
+
+## Changes and contact
+
+We may update these terms. Continued use after an update means you accept the updated terms where the law permits. If you have a question, email mirroview@liljackson.org.

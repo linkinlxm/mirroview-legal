@@ -1,0 +1,50 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "mirroview",
+    "identifier": "did:web:mirroview.liljackson.org"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:mirroview.liljackson.org:support:a2a",
+      "displayName": "mirroview Documentation & Support Agent Card",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://mirroview.liljackson.org/.well-known/agent-card.json",
+      "representativeQueries": [
+        "how does mirroview share an iPhone or iPad screen locally",
+        "how to pair two devices and export mirroview diagnostic logs",
+        "what permissions and local privacy guarantees does mirroview provide"
+      ]
+    },
+    {
+      "identifier": "urn:air:mirroview.liljackson.org:guide:skills",
+      "displayName": "mirroview Guide Agent Skills Index",
+      "type": "application/json",
+      "url": "https://mirroview.liljackson.org/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "install the mirroview support and privacy guide skill",
+        "troubleshoot mirroview local Wi-Fi connection or blank screen"
+      ]
+    },
+    {
+      "identifier": "urn:air:mirroview.liljackson.org:catalog:api",
+      "displayName": "mirroview RFC 9727 API & Documentation Catalog",
+      "type": "application/linkset+json",
+      "url": "https://mirroview.liljackson.org/.well-known/api-catalog",
+      "representativeQueries": [
+        "discover mirroview machine-readable documentation and policy mirrors",
+        "find mirroview privacy policy, terms of use, and support URLs"
+      ]
+    },
+    {
+      "identifier": "urn:air:mirroview.liljackson.org:docs:llms",
+      "displayName": "mirroview llms.txt Documentation Index",
+      "type": "text/markdown",
+      "url": "https://mirroview.liljackson.org/llms.txt",
+      "representativeQueries": [
+        "read mirroview product overview, 10 supported languages, and limitations",
+        "check mirroview support email and Markdown mirror endpoints"
+      ]
+    }
+  ]
+}

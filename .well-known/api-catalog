@@ -1,0 +1,65 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://mirroview.liljackson.org/",
+      "describedby": [
+        {
+          "href": "https://mirroview.liljackson.org/llms.txt",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://mirroview.liljackson.org/llms-full.txt",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://mirroview.liljackson.org/index.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://mirroview.liljackson.org/.well-known/ai-catalog.json",
+          "type": "application/ai-catalog+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://mirroview.liljackson.org/support.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://mirroview.liljackson.org/privacy.md",
+          "type": "text/markdown"
+        },
+        {
+          "href": "https://mirroview.liljackson.org/terms.md",
+          "type": "text/markdown"
+        }
+      ],
+      "alternate": [
+        {
+          "href": "https://mirroview.liljackson.org/index.md",
+          "type": "text/markdown"
+        }
+      ],
+      "item": [
+        {
+          "href": "https://mirroview.liljackson.org/.well-known/agent-card.json",
+          "type": "application/json"
+        },
+        {
+          "href": "https://mirroview.liljackson.org/.well-known/ai-catalog.json",
+          "type": "application/ai-catalog+json"
+        },
+        {
+          "href": "https://mirroview.liljackson.org/.well-known/ard.json",
+          "type": "application/ai-catalog+json"
+        }
+      ],
+      "https://agentskills.io/rel/index": [
+        {
+          "href": "https://mirroview.liljackson.org/.well-known/agent-skills/index.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

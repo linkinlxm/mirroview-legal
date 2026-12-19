@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "mirroview-guide",
+      "type": "skill-md",
+      "description": "Answer factual product, setup, troubleshooting, diagnostic export, privacy, and terms questions about mirroview, an independent local screen-sharing app for iPhone and iPad (iOS/iPadOS 17+).",
+      "url": "https://mirroview.liljackson.org/.well-known/agent-skills/mirroview-guide/SKILL.md",
+      "digest": "sha256:ed341c4d5375d46fdf6ac273f887a72dc77ef6c1df5af0e44242decded513c13"
+    }
+  ]
+}

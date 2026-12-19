@@ -12,7 +12,10 @@ from pathlib import Path, PurePosixPath
 ROOT = Path(__file__).resolve().parent
 DOMAIN = "https://mirroview.liljackson.org"
 EMAIL = "mirroview@liljackson.org"
+LASTMOD = "2026-12-19"
 PAGE_FILES = {"home": "index.html", "privacy": "privacy.html", "terms": "terms.html", "support": "support.html"}
+MARKDOWN_FILES = {"home": "index.md", "privacy": "privacy.md", "terms": "terms.md", "support": "support.md"}
+CSP_POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 LANGUAGES = json.loads((ROOT / "languages.json").read_text(encoding="utf-8"))
 STRUCTURE = json.loads((ROOT / "page-structure.json").read_text(encoding="utf-8"))
 
@@ -68,6 +71,142 @@ def image_for(locale):
     return PurePosixPath("assets", fallback), True
 
 
+def build_json_ld(locale, page, values, locales):
+    page_url = public_url(locale, page)
+    web_page = {
+        "@type": "WebPage",
+        "@id": f"{page_url}#webpage",
+        "url": page_url,
+        "name": values[f"{page}.title"],
+        "description": values[f"{page}.description"],
+        "inLanguage": locale,
+        "isPartOf": {"@id": f"{DOMAIN}/#website"},
+    }
+    if page == "home":
+        graph = [
+            {
+                "@type": "WebSite",
+                "@id": f"{DOMAIN}/#website",
+                "url": f"{DOMAIN}/",
+                "name": "mirroview",
+                "inLanguage": list(locales),
+            },
+            {
+                "@type": "SoftwareApplication",
+                "@id": f"{DOMAIN}/#app",
+                "name": "mirroview",
+                "operatingSystem": "iOS 17+, iPadOS 17+",
+                "applicationCategory": "UtilitiesApplication",
+                "url": f"{DOMAIN}/",
+                "description": values["home.description"],
+                "inLanguage": list(locales),
+                "author": {
+                    "@type": "Organization",
+                    "name": "mirroview",
+                    "url": f"{DOMAIN}/",
+                    "email": f"mailto:{EMAIL}",
+                },
+            },
+            web_page,
+        ]
+    else:
+        graph = [web_page]
+    payload = {"@context": "https://schema.org", "@graph": graph}
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def render_markdown_page(page, en_values, locales):
+    def plain(key):
+        return en_values[key].replace("{email}", EMAIL)
+
+    md_file = MARKDOWN_FILES[page]
+    html_url = public_url("en", page)
+    lines = [
+        f"# {plain(page + '.title')}",
+        "",
+        f"> {plain(page + '.lede')}",
+        "",
+        f"- Canonical HTML: {html_url}",
+        f"- Markdown mirror: {DOMAIN}/{md_file}",
+        f"- Contact: {EMAIL}",
+        "",
+    ]
+    if page == "home":
+        lines.extend([
+            f"## {plain('home.connection.heading')}",
+            "",
+        ])
+        for part in ("pair", "screen", "control"):
+            lines.extend([
+                f"### {plain('home.' + part + '.heading')}",
+                "",
+                plain(f"home.{part}.body"),
+                "",
+            ])
+        lines.extend([
+            f"## {plain('home.limits.heading')}",
+            "",
+            plain("home.limits.body"),
+            "",
+            "## Documentation & Localized Pages",
+            "",
+            f"- Privacy Policy: {DOMAIN}/privacy.html (Markdown: {DOMAIN}/privacy.md)",
+            f"- Terms of Use: {DOMAIN}/terms.html (Markdown: {DOMAIN}/terms.md)",
+            f"- Support: {DOMAIN}/support.html (Markdown: {DOMAIN}/support.md)",
+            f"- Available Languages ({len(locales)}): " + ", ".join(f"{LANGUAGES[loc]} ({public_url(loc, 'home')})" for loc in locales),
+            "",
+        ])
+    else:
+        date_key = "date.updated" if page == "support" else "date.effective"
+        lines.extend([f"*{plain(date_key)}*", ""])
+        if page == "support":
+            lines.extend([f"> {plain('support.notice')}", ""])
+        for section in STRUCTURE[page]["sections"]:
+            lines.extend([f"## {plain(section['heading'])}", ""])
+            for block in section["blocks"]:
+                if block["tag"] == "p":
+                    lines.extend([plain(block["key"]), ""])
+                elif block["tag"] == "ol":
+                    for idx, key in enumerate(block["items"], start=1):
+                        lines.append(f"{idx}. {plain(key)}")
+                    lines.append("")
+                else:
+                    for key in block["items"]:
+                        lines.append(f"- {plain(key)}")
+                    lines.append("")
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def render_llms_full(en_values, locales):
+    parts = [
+        "# mirroview — Complete Public Documentation Compendium",
+        "",
+        f"> Canonical site: {DOMAIN}/ | Contact: {EMAIL} | Languages: {', '.join(locales)}",
+        "",
+    ]
+    for page in ("home", "support", "privacy", "terms"):
+        parts.append("---")
+        parts.append("")
+        parts.append(render_markdown_page(page, en_values, locales).rstrip())
+        parts.append("")
+    return "\n".join(parts).rstrip() + "\n"
+
+
+def render_sitemap(locales):
+    entries = []
+    for locale in locales:
+        for page in PAGE_FILES:
+            priority = "1.0" if (locale == "en" and page == "home") else ("0.8" if page == "home" else "0.7")
+            entries.append((public_url(locale, page), priority))
+    for md_path in ("index.md", "privacy.md", "terms.md", "support.md", "llms.txt", "llms-full.txt"):
+        entries.append((f"{DOMAIN}/{md_path}", "0.5"))
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, priority in entries:
+        lines.append(f"  <url><loc>{html.escape(loc)}</loc><lastmod>{LASTMOD}</lastmod><priority>{priority}</priority></url>")
+    lines.append("</urlset>")
+    return "\n".join(lines) + "\n"
+
+
 def render(locale, page, values, locales):
     current = route(locale, page)
     def t(key):
@@ -95,6 +234,9 @@ def render(locale, page, values, locales):
         href = html.escape(relative(current, route(target, page)), quote=True)
         language_links.append(f'<a href="{href}" lang="{target}" hreflang="{target}"{active}{legacy}>{html.escape(LANGUAGES[target])}</a>')
     alternatives.append(f'  <link rel="alternate" hreflang="x-default" href="{html.escape(public_url("en", page), quote=True)}">')
+    md_url = html.escape(f"{DOMAIN}/{MARKDOWN_FILES[page]}", quote=True)
+    webmcp_src = html.escape(relative(current, PurePosixPath("webmcp.js")), quote=True)
+    json_ld = build_json_ld(locale, page, values, locales)
     language_picker = f'<details class="language-picker"><summary>{t("nav.language")} · {html.escape(LANGUAGES[locale])}</summary><nav aria-label="{t("nav.language")}">' + "".join(language_links) + "</nav></details>"
     heading = f'<p class="eyebrow">{t(page + ".eyebrow")}</p><h1>{t(page + ".heading")}</h1><p class="lede">{t(page + ".lede")}</p>'
     image, fallback = image_for(locale)
@@ -127,10 +269,16 @@ def render(locale, page, values, locales):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{t(page + ".description")}">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="{CSP_POLICY}">
   <link rel="canonical" href="{html.escape(public_url(locale, page), quote=True)}">
 {chr(10).join(alternatives)}
+  <link rel="alternate" type="text/markdown" href="{md_url}">
+  <link rel="describedby" type="text/markdown" href="/llms.txt">
+  <link rel="api-catalog" type="application/linkset+json" href="/.well-known/api-catalog">
+  <link rel="ai-catalog" type="application/ai-catalog+json" href="/.well-known/ai-catalog.json">
   <link rel="stylesheet" href="{html.escape(relative(current, PurePosixPath("styles.css")), quote=True)}">
+  <script type="application/ld+json">{json_ld}</script>
+  <script defer src="{webmcp_src}"></script>
   <title>{t(page + ".title")}</title>
 </head>
 <body>
@@ -166,6 +314,23 @@ def main():
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 destination.write_text(document, encoding="utf-8")
             manifest.append(entry)
+
+    # Render or verify generated AgentReady Markdown mirrors & sitemap for full builds.
+    if not args.locales:
+        generated_artifacts = {
+            MARKDOWN_FILES[page]: render_markdown_page(page, values["en"], locales)
+            for page in PAGE_FILES
+        }
+        generated_artifacts["llms-full.txt"] = render_llms_full(values["en"], locales)
+        generated_artifacts["sitemap.xml"] = render_sitemap(locales)
+        for rel_path, content in generated_artifacts.items():
+            destination = ROOT / rel_path
+            if args.check:
+                if not destination.is_file() or destination.read_text(encoding="utf-8") != content:
+                    stale.append(rel_path)
+            else:
+                destination.write_text(content, encoding="utf-8")
+
     if stale:
         raise SystemExit("Stale generated pages: " + ", ".join(stale))
     if not args.check:

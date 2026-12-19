@@ -1,0 +1,63 @@
+{
+  "name": "mirroview Documentation & Support",
+  "description": "Read-only product overview, setup instructions, troubleshooting guidance, privacy policy, and terms of use for mirroview, an independent local screen-sharing app for iPhone and iPad (iOS/iPadOS 17+).",
+  "url": "https://mirroview.liljackson.org/",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://mirroview.liljackson.org/",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "documentationUrl": "https://mirroview.liljackson.org/llms.txt",
+  "provider": {
+    "organization": "mirroview (Independent Developer — liljackson)",
+    "url": "https://mirroview.liljackson.org/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": ["none"]
+  },
+  "defaultInputModes": ["text/plain", "text/markdown"],
+  "defaultOutputModes": ["text/markdown", "application/json"],
+  "skills": [
+    {
+      "id": "mirroview-overview",
+      "name": "Product Overview & Requirements",
+      "description": "Explain mirroview's local Wi-Fi (WebRTC) and authenticated nearby screen sharing on iOS/iPadOS 17+, dual-device consent, 10 supported languages, and honest capture limitations.",
+      "tags": ["ios", "ipados", "screen-sharing", "local-network", "webrtc"],
+      "examples": [
+        "How does mirroview share an iPhone screen locally without a server?",
+        "Does mirroview transmit audio or require an account?"
+      ],
+      "documentationUrl": "https://mirroview.liljackson.org/index.md"
+    },
+    {
+      "id": "mirroview-support",
+      "name": "Pairing & Connection Troubleshooting",
+      "description": "Guide users through QR/paste invitation pairing, Local Network permissions, blank-screen checks, and exporting local diagnostic ZIP logs.",
+      "tags": ["support", "troubleshooting", "diagnostics", "pairing"],
+      "examples": [
+        "How do I export mirroview diagnostic logs?",
+        "Why does the viewer see no picture after pairing?"
+      ],
+      "documentationUrl": "https://mirroview.liljackson.org/support.md"
+    },
+    {
+      "id": "mirroview-privacy-terms",
+      "name": "Privacy Policy & Terms of Use",
+      "description": "Summarize mirroview's permissions, bounded local diagnostics, zero-tracking website posture, acceptable use, and disclaimers.",
+      "tags": ["privacy", "terms", "permissions", "local-only"],
+      "examples": [
+        "What data is included or excluded in mirroview's local diagnostic logs?",
+        "How do I contact mirroview for privacy or support questions?"
+      ],
+      "documentationUrl": "https://mirroview.liljackson.org/privacy.md"
+    }
+  ]
+}
